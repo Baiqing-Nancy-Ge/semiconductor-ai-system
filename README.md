@@ -156,3 +156,12 @@ O2AI实习/
 ## License
 
 This project is provided for educational and research purposes. Please confirm licensing requirements for the dataset and dependency packages in your environment.
+
+## Project Structure
+
+- `app.py` — Streamlit web demo, integrates RAG, Agent, and ML prediction
+- `rag_system.py` — RAG question-answering system + autonomous Agent for defect monitoring
+- `ml_classifier.py` — XGBoost classifier with SMOTE for defect prediction
+- `anomaly_detection.py` — Isolation Forest for unsupervised defect detection
+- `requirements.txt` — Python dependencies
+- `semiconductor_wafer_defect_dataset.csv` — Sample semiconductor manufacturing data
