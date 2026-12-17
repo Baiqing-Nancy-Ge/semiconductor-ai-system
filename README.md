@@ -1,4 +1,5 @@
-# Semiconductor Wafer Manufacturing AI System
+# Wafer Intelligence ? Semiconductor AI Analytics Platform
+
 
 This project provides a complete local AI demo for semiconductor wafer defect analysis using a combination of:
 
@@ -36,16 +37,16 @@ The project uses the provided CSV dataset `semiconductor_wafer_defect_dataset.cs
 - Performs contamination parameter scan and compares results
 
 ### 5. Streamlit Demo
-- Unified web UI with three tabs:
+- Three workspaces:
   - RAG Intelligent Q&A
-  - Agent Warning Scan
+  - Process Monitoring
   - ML Defect Prediction
 - Allows optional CSV upload in the Agent tab
-- Displays status summaries for CSV, index, model, and API key
+- Keeps advanced retrieval settings and model experiments collapsed
 
 ## Tech Stack
 
-- Python 3.10+
+- Python 3.11 (tested)
 - pandas
 - numpy
 - scikit-learn
@@ -91,32 +92,28 @@ On Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### 3. Build the FAISS index
+### 3. Start the dashboard
 
-```bash
-python rag_system.py --build
+```powershell
+python -m streamlit run app.py
 ```
 
-### 4. Train the ML classifier
+Use the existing classifier and index. Running the standalone training or index build commands overwrites their respective artifacts.
 
-```bash
-python ml_classifier.py
-```
+- Model Details reads the original CSV and a hash-matched `benchmark.json`. Run `python benchmark.py` only to refresh the offline metrics and XGBoost importance. This leaves the saved classifier and index untouched.
+- Ask works locally with cached MiniLM weights. With a Gemini key, the question and retrieved source texts are sent to Gemini. The supplied index contains Chinese source text.
+- Select Synthetic Demo Data and press Run Warning Scan to show an Etching warning and retrieve synthetic history. Uploaded files are scanned without a history index.
+- Prediction uses the saved Logistic Regression pipeline. Sample presets use original labels. Edit the inputs and press Predict to rescore.
+- The held-out split has one positive. Treat the parameter scan as exploratory because the same split is used for selection and comparison.
 
-### 5. Run the Streamlit demo
+## Streamlit Community Cloud
 
-```bash
-streamlit run app.py
-```
+1. Commit the application sources, requirements.txt, .streamlit/config.toml, .gitignore and .gitattributes. Include semiconductor_wafer_defect_dataset.csv, best_model.pkl, rag_index/wafer.faiss, rag_index/metadata.json and benchmark.json. Keep the original CSV line endings for hash validation.
+2. Choose this repository and branch, set the entry point to app.py and select Python 3.11 under Advanced settings.
+3. In the private Secrets field, set GEMINI_API_KEY to your quoted key using TOML syntax. Never paste the key into source code or Git. Save and deploy.
+4. Ask a historical question such as "What process conditions do defective wafers share?" to verify Gemini. Counts use Pandas and do not test API access. The first semantic query downloads MiniLM if missing.
 
-## Optional API Configuration
-
-### Gemini API
-
-You can provide your Gemini API key in one of the following ways:
-
-- Set the environment variable `GEMINI_API_KEY`
-- Or enter it in the sidebar of the Streamlit app
+For local use, set the GEMINI_API_KEY environment variable before launching Streamlit or use the ignored .streamlit/secrets.toml. A nonempty Streamlit secret takes precedence. Without a key, search, statistics, monitoring and prediction still work. Public requests use the owner's quota. Review access and usage limits before sharing.
 
 ### OpenAI API
 
@@ -160,7 +157,7 @@ This project is provided for educational and research purposes. Please confirm l
 ## Project Structure
 
 - `app.py` — Streamlit web demo, integrates RAG, Agent, and ML prediction
-- `rag_system.py` — RAG question-answering system + autonomous Agent for defect monitoring
+- `rag_system.py` — RAG question-answering system + rule-based agent for defect monitoring
 - `ml_classifier.py` — XGBoost classifier with SMOTE for defect prediction
 - `anomaly_detection.py` — Isolation Forest for unsupervised defect detection
 - `requirements.txt` — Python dependencies

@@ -1,0 +1,135 @@
+{
+  "sha256": "e4138860d6278330e9b13884c6d1b421b253b50cab1bc96e5dc406e391016152",
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 0.99,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Random Forest": {
+      "accuracy": 0.999,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "XGBoost": {
+      "accuracy": 0.999,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "tree": "XGBoost",
+  "importance": {
+    "numeric__temperature_c": 0.04589134827256203,
+    "numeric__pressure_torr": 0.6976935863494873,
+    "numeric__gas_flow_sccm": 0.04686528816819191,
+    "numeric__etch_rate_nm_min": 0.06680657714605331,
+    "numeric__voltage_v": 0.015462092123925686,
+    "numeric__current_ma": 0.05707024782896042,
+    "categorical__process_step_CMP": 0.00720512680709362,
+    "categorical__process_step_Deposition": 0.027746262028813362,
+    "categorical__process_step_Etching": 0.009377527050673962,
+    "categorical__process_step_Lithography": 0.01167006604373455,
+    "categorical__process_step_Oxidation": 0.014211855828762054
+  },
+  "scan": [
+    {
+      "contamination": 0.05,
+      "accuracy": 0.961,
+      "precision": 0.025,
+      "recall": 1.0,
+      "f1": 0.04878048780487805,
+      "false_positives": 39,
+      "confusion_matrix": [
+        [
+          960,
+          39
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "false_negatives": 0
+    },
+    {
+      "contamination": 0.02,
+      "accuracy": 0.978,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positives": 21,
+      "confusion_matrix": [
+        [
+          978,
+          21
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "false_negatives": 1
+    },
+    {
+      "contamination": 0.01,
+      "accuracy": 0.99,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positives": 9,
+      "confusion_matrix": [
+        [
+          990,
+          9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "false_negatives": 1
+    },
+    {
+      "contamination": 0.005,
+      "accuracy": 0.994,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positives": 5,
+      "confusion_matrix": [
+        [
+          994,
+          5
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "false_negatives": 1
+    },
+    {
+      "contamination": 0.002,
+      "accuracy": 0.994,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positives": 5,
+      "confusion_matrix": [
+        [
+          994,
+          5
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "false_negatives": 1
+    }
+  ],
+  "selected": 0.05
+}

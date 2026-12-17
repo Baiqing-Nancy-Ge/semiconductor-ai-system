@@ -1,0 +1,25 @@
+# Local credentials and Streamlit secrets
+.env
+.env.*
+*.env
+.streamlit/secrets.toml
+.streamlit/secrets.toml.*
+secrets.toml
+
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.streamlit/cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Local editor files and working notes
+.vscode/
+.idea/
+*.docx
+/RAG

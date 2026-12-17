@@ -1,0 +1,4 @@
+# Keep the CSV identical to the content hashed by FAISS and the benchmark.
+/semiconductor_wafer_defect_dataset.csv -text
+*.faiss binary
+*.pkl binary
